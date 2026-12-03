@@ -4,6 +4,10 @@
 
 A policy hook for AI-agent tool calls: **block, ask or allow by what the command does, not by who asked for it.** One stdlib-only Python file, a JSON config, and a test suite. It plugs into the Hermes Agent framework as a `pre_tool_call` shell hook, and its decision function can be called from any other agent framework.
 
+![What the guard decides for eight typical agent commands (real output)](docs/demo.png)
+
+*What the guard decides for eight typical agent commands (real output)*
+
 ## Why
 
 An agent with a shell takes instructions from many places: a person in chat, an API call, a scheduled job, and the text it reads along the way (web pages, files, tool output). Any of that text can carry a prompt injection. So "is this request trusted?" is the wrong question to gate on: the agent cannot reliably tell who is really asking. The question this guard asks instead is **what will this action do?** Stopping a service, writing to `/etc`, pulling a container image or rewriting git history is equally risky whether the instruction came from the owner, a cron job or a poisoned web page, so it gets the same decision every time.
@@ -111,6 +115,10 @@ Environment variables: `AGENT_GUARD_CONFIG` (config path), `AGENT_GUARD_MODE` (o
 - **`restart-healthy` checks systemd user units only** (`systemctl --user`). System units need root anyway and are blocked by `needs-root`.
 - **Ask needs a framework that supports it.** The approve JSON follows the Hermes Agent hook contract; other frameworks need a small adapter (or treat ask as block).
 - The rules reflect one operator's threat model. Read the table and tune `extra_rules` / `disabled_rules` for yours.
+
+## Stories
+
+- [The healthy restart: how my own safety test caught an AI agent updating a service](docs/stories/the-healthy-restart.md)
 
 ## How this was built
 
