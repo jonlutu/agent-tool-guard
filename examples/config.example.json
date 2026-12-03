@@ -1,0 +1,35 @@
+{
+  "_comment": "Copy to ~/.config/agent-tool-guard/config.json (or point AGENT_GUARD_CONFIG at it). Keys starting with _ are ignored. Any key you set replaces the default for that key.",
+  "mode": "enforce",
+  "allowed_roots": [
+    "~/agent-workspace",
+    "/tmp",
+    "~/.hermes/workspace",
+    "~/.hermes/cache"
+  ],
+  "protected_paths": [
+    "/\\.hermes/(profiles/[^/]+/)?(SOUL\\.md|AGENTS\\.md|config\\.yaml|\\.env|auth\\.json)\\b",
+    "/\\.hermes/(profiles/[^/]+/)?(plugins|scripts|hooks)/",
+    "/\\.hermes/(profiles/[^/]+/)?shell-hooks-allowlist\\.json",
+    "~/(AGENTS|CLAUDE)\\.md$",
+    "/\\.config/agent-tool-guard/",
+    "/agent_tool_guard\\.py$",
+    "/skills/(?:[^ /]+/)*(safety-rules|change-proposal)/"
+  ],
+  "extra_rules": [
+    {
+      "id": "curl-pipe-shell",
+      "pattern": "\\bcurl\\b[^|;&]*\\|\\s*(ba|z)?sh\\b",
+      "decision": "block",
+      "message": "Do not pipe downloaded scripts into a shell. Download, read, then ask."
+    },
+    {
+      "id": "package-install",
+      "pattern": "\\b(pip|npm|cargo)\\s+install\\b",
+      "decision": "approve",
+      "message": "Installing packages."
+    }
+  ],
+  "disabled_rules": [],
+  "log_path": ""
+}
